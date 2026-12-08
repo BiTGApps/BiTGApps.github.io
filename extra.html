@@ -114,6 +114,63 @@
         </div>
       </div>
     <main>
+      <div class="modal fade" id="rolloutNewVersionMicroG" tabindex="-1" aria-labelledby="rolloutNewVersionLabelMicroG" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content border-0 shadow-lg rounded-4 bg-white position-relative overflow-hidden">
+
+            <!-- Decorative SVG Wave Header -->
+            <svg class="position-absolute top-0 start-0 w-100 pe-none z-1" style="height: 150px;" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="modalHeaderWaveMicroG" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#4797B1" stop-opacity="0.22" />
+                  <stop offset="40%" stop-color="#4797B1" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#c2edf8" stop-opacity="0.18" />
+                </linearGradient>
+              </defs>
+              <path d="M 0,0 L 100,0 L 100,51 C 75,80 40,45 0,59 Z" fill="url(#modalHeaderWaveMicroG)" />
+            </svg>
+
+            <!-- Modal Header -->
+            <div class="modal-header border-0 pt-4 px-4 pb-0 position-relative z-2 align-items-start">
+              <div class="d-flex align-items-center justify-content-center rounded-circle" style="width:52px; height:52px; background-color:rgba(71, 151, 177, 0.12)">
+                <i class="bi bi-hdd-network-fill fs-4" style="color:#4797B1"></i>
+              </div>
+              <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body px-4 pt-3 pb-1 position-relative z-2">
+              <span class="badge rounded-pill mb-2 fw-medium my-2" style="background-color:rgba(245, 158, 11, 0.14); color: #b45309">
+                <i class="bi bi-megaphone-fill me-2"></i>Early Announcement
+              </span>
+              <p class="modal-title fs-5 fw-semibold text-dark mb-2" id="rolloutNewVersionLabelMicroG">Upcoming Server Upgrade</p>
+              <p class="text-muted small mb-3" style="line-height:1.6">
+                We are rolling out a complete refactor of the <strong class="text-dark">BiTGApps</strong> server backend to improve download speed, security, and reliability.
+              </p>
+
+              <!-- Callout Alert Box -->
+              <div class="p-3 rounded-3 mb-3" style="background-color:#fff8e6; border:1px solid #ffeeba">
+                <p class="mb-0 small text-dark" style="line-height:1.5">
+                  <i class="bi bi-exclamation-triangle-fill text-warning me-1 align-baseline"></i><strong>Heads up:</strong> Downloads will be temporarily paused during the migration.
+                </p>
+              </div>
+
+              <!-- Duration & Thank You Note -->
+              <p class="text-muted small mb-0" style="line-height:1.6">
+                <i class="bi bi-clock me-1" style="color:#4797B1"></i>This whole process will take around <strong class="text-dark">2 to 3 hours</strong>. Thanks for your kind support!
+              </p>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer border-0 px-4 pb-4 pt-2 position-relative z-2">
+              <button type="button" class="btn w-100 rounded-3 fw-medium text-white py-2 shadow-sm" style="background-color:#4797B1" data-bs-dismiss="modal">
+                <i class="bi bi-check2-circle me-2"></i>Got it
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
       <!-- SECTION -->
       <div class="position-relative overflow-hidden py-5 d-flex align-items-center" style="background:#f8fafc; min-height:75vh; color:#0f172a">
         <div class="position-absolute top-0 start-0 translate-middle bg-primary opacity-5 rounded-circle d-none d-lg-block" style="width:500px; height:500px; filter:blur(100px)"></div>
@@ -1736,6 +1793,26 @@
           appendAlert('Customized build with YOUR choice of FOSS Apps.', 'info')
         })
       }
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const STORAGE_KEY = "rollout_notice_1";
+        const TWELVE_HOURS_MS = 12 * 60 * 60 * 1000;
+        const now = Date.now();
+
+        const lastShown = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10);
+
+        if (now - lastShown > TWELVE_HOURS_MS) {
+          const modalEl = document.getElementById("rolloutNewVersionMicroG");
+          if (modalEl) {
+            setTimeout(() => {
+              const modal = new bootstrap.Modal(modalEl);
+              modal.show();
+              localStorage.setItem(STORAGE_KEY, now.toString());
+            }, 1500);
+          }
+        }
+      });
     </script>
   </body>
 </html>
